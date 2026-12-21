@@ -89,7 +89,8 @@ def run_experiments():
         dt = (time.perf_counter() - t0) * 1000
         others = np.delete(sc, ksec)
         say(f"k={ksec:3d}: correct TV={sc[ksec]:.4f} | closest other={others.min():.4f} | "
-            f"mean other={others.mean():.4f} | rank={rank_of(sc, ksec)}/{P} | {dt:.0f} ms")
+            f"mean other={others.mean():.4f} | rank={rank_of(sc, ksec)}/{P}")
+        print(f"  elapsed: {dt:.0f} ms")
         if ksec == 37:
             plain_scores = sc.copy()
             order = np.argsort(sc)
@@ -149,7 +150,8 @@ def run_experiments():
     for k in range(P):
         if np.array_equal(undiffuse(diffuse(img, k), k), img):
             oks += 1
-    say(f"reversible for all keys: {oks}/{P} ({time.perf_counter() - t0:.1f} s)")
+    say(f"reversible for all keys: {oks}/{P}")
+    print(f"  elapsed: {time.perf_counter() - t0:.1f} s")
     patch_c = diffuse(img, 37)
     patch_scores = brute_scores(patch_c)
     others = np.delete(patch_scores, 37)

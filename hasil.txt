@@ -6,11 +6,11 @@ test image: TV = 0.8111, entropy = 7.0167, horizontal correlation = 0.9994
 encrypt-decrypt identical: 192/192
 
 === E2. Ciphertext-only exhaustive search ===
-k=  5: correct TV=0.8111 | closest other=2.1105 | mean other=36.5552 | rank=1/192 | 303 ms
-k= 37: correct TV=0.8111 | closest other=2.1105 | mean other=36.5552 | rank=1/192 | 236 ms
+k=  5: correct TV=0.8111 | closest other=2.1105 | mean other=36.5552 | rank=1/192
+k= 37: correct TV=0.8111 | closest other=2.1105 | mean other=36.5552 | rank=1/192
   second candidate: k=38, distance=191, score=2.1105
-k=100: correct TV=0.8111 | closest other=2.1105 | mean other=36.5552 | rank=1/192 | 220 ms
-k=191: correct TV=0.8111 | closest other=2.1105 | mean other=36.5552 | rank=1/192 | 211 ms
+k=100: correct TV=0.8111 | closest other=2.1105 | mean other=36.5552 | rank=1/192
+k=191: correct TV=0.8111 | closest other=2.1105 | mean other=36.5552 | rank=1/192
 20 random keys: correct-key ranks [1]
 
 === E3. One-marker chosen-plaintext attack ===
@@ -23,7 +23,7 @@ entropy: plaintext 7.0167 | ciphertext 7.0167
 horizontal correlation: plaintext 0.9994 | ciphertext -0.1529
 
 === E5. Keyed feedback diffusion patch ===
-reversible for all keys: 192/192 (18.2 s)
+reversible for all keys: 192/192
 exhaustive search on patched ciphertext: correct TV=85.6468 | min other=85.1508 | mean other=85.5661 | rank=141/192
 20 random keys: mean rank 78.3/192, best 4, worst 161
 marker value 137 in patched ciphertext: 273 occurrences
